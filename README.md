@@ -2,8 +2,8 @@
 
 | 📌 Field | 📝 Value |
 |---|---|
-| 👤 **Name** | Abhay Raj |
-| 🆔 **Roll Number / ERP** | 11674 |
+| 👤 **Name** | Harsh Raj Bisen |
+| 🆔 **Roll Number / ERP** | 11263 |
 | 🏫 **Section** | 3F |
 
 Experiments **1–11 are written in Prolog** (your own files, unchanged). Experiments 16, 19, 20 and 22 are your own Python files, also unchanged. The remaining experiments are new Python programs, each saving an `*_output.txt` file (plus CSV / PNG files where useful) in its own unit folder.
