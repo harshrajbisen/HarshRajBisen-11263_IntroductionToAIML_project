@@ -79,7 +79,7 @@ Prolog files (`.pl`) are run in SWI-Prolog / Visual Prolog as before, e.g. `swip
 ## 🗂️ Folder Structure
 
 ```
-Intro-to-AIML-Practicals-AnkushNathSharma-11674/
+Intro-to-AIML-Practicals-Harsh Raj Bisen-11263/
 ├── README.md
 ├── requirements.txt
 ├── Unit_1/  (Exp 1-6)
