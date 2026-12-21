@@ -1,0 +1,2 @@
+Joint Probability = 0.0071784144
+Percentage = 0.71784144 %

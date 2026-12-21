@@ -1,0 +1,54 @@
+BLOCKS WORLD
+============================================================
+S1 (valid: A on B, B and C on table)
+  facts : on(A,B), on_table(B), on_table(C), clear(A), clear(C)
+  valid : True
+
+S2 (valid tower C on B on A)
+  facts : on(B,A), on(C,B), on_table(A), clear(C)
+  valid : True
+
+S3 (invalid: A and C both on B)
+  facts : on(A,B), on(C,B), on_table(B), clear(A), clear(C)
+  valid : False
+  problem: A and C are both on B (only one block fits on top)
+
+S4 (invalid: A on B and B on A)
+  facts : on(A,B), on(B,A), on_table(C), clear(C)
+  valid : False
+  problem: circular stacking involving A
+  problem: circular stacking involving B
+
+S5 (invalid: A on unknown block Z)
+  facts : on(A,Z), on_table(B), clear(A), clear(B)
+  valid : False
+  problem: A is on unknown object 'Z'
+
+Legal / illegal moves from S2 (tower C on B on A):
+  move(C,table) -> OK  : on(B,A), on_table(A), on_table(C), clear(B), clear(C)
+  move(B,table) -> ILLEGAL: B is not clear (something is on top of it)
+  move(A,C) -> ILLEGAL: A is not clear (something is on top of it)
+  move(C,C) -> ILLEGAL: a block cannot be placed on itself
+
+Planning: start state
+  C   
+  A  B
+  ----  (table)
+goal state
+  A
+  B
+  C
+  -  (table)
+Shortest plan (3 moves):
+  1. move C onto table
+  A  B  C
+  -------  (table)
+  2. move B onto C
+     B
+  A  C
+  ----  (table)
+  3. move A onto B
+  A
+  B
+  C
+  -  (table)

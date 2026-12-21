@@ -1,0 +1,55 @@
+ORIGINAL DATA
+         Age  Monthly_Pocket_Money  Marks
+Student                                  
+Aarav     18                  2000     78
+Diya      19                  3500     85
+Rohan     21                  1500     62
+Sneha     20                  5000     91
+Karan     22                  2500     55
+Ishita    19                  8000     88
+Vivek     23                  3000     70
+Meera     18                  4500     95
+Arjun     24                 12000     48
+Pooja     20                  3500     80
+
+MIN-MAX SCALING  x' = (x - min) / (max - min)   [range 0 to 1]
+            Age  Monthly_Pocket_Money   Marks
+Student                                      
+Aarav    0.0000                0.0476  0.6383
+Diya     0.1667                0.1905  0.7872
+Rohan    0.5000                0.0000  0.2979
+Sneha    0.3333                0.3333  0.9149
+Karan    0.6667                0.0952  0.1489
+Ishita   0.1667                0.6190  0.8511
+Vivek    0.8333                0.1429  0.4681
+Meera    0.0000                0.2857  1.0000
+Arjun    1.0000                1.0000  0.0000
+Pooja    0.3333                0.1905  0.6809
+
+STANDARDIZATION  z = (x - mean) / std   [mean 0, std 1]
+            Age  Monthly_Pocket_Money   Marks
+Student                                      
+Aarav   -1.2247               -0.8397  0.1854
+Diya    -0.7144               -0.3458  0.6488
+Rohan    0.3062               -1.0043 -0.8739
+Sneha   -0.2041                0.1482  1.0460
+Karan    0.8165               -0.6750 -1.3373
+Ishita  -0.7144                1.1360  0.8474
+Vivek    1.3268               -0.5104 -0.3443
+Meera   -1.2247               -0.0165  1.3108
+Arjun    1.8371                2.4532 -1.8007
+Pooja   -0.2041               -0.3458  0.3178
+
+Parameters used:
+                       min    max    mean       std
+Age                     18     24    20.4     1.960
+Monthly_Pocket_Money  1500  12000  4550.0  3036.857
+Marks                   48     95    75.2    15.105
+
+Checks:
+  Min-Max  : min = [0.0, 0.0, 0.0], max = [1.0, 1.0, 1.0]
+  Standard : mean = [0.0, -0.0, -0.0], std = [1.0, 1.0, 1.0]
+  scikit-learn comparison: MinMaxScaler matches = True, StandardScaler matches = True
+
+Why scale? Pocket money (thousands) would dominate Age (tens) in distance-based algorithms; scaling puts all features on a comparable range.
+Saved: exp26_minmax_scaled.csv, exp26_standardized.csv, exp26_scaling_comparison.png

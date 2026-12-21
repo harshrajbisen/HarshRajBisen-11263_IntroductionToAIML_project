@@ -1,0 +1,8 @@
+Dog ---- is_a ----> Animal
+Dog ---- has ----> Tail
+Dog ---- can ----> Bark
+Cat ---- is_a ----> Animal
+Cat ---- has ----> Tail
+Cat ---- can ----> Meow
+Animal ---- needs ----> Food
+Animal ---- can ----> Move

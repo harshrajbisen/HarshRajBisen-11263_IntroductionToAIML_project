@@ -1,0 +1,26 @@
+LOAN APPROVAL SYSTEM - distance-based (k-NN) vs rule-based classifier
+Dataset: 80 applicants, approved = 50, rejected = 30
+Applicant  Income_k  Credit_Score  Loan_Lakh  Job_Years  Approved
+     A001     126.0         831.0       22.7        6.0         1
+     A002      15.0         748.0       11.3        4.0         0
+     A003      78.0         748.0       13.6       13.0         1
+     A004      48.0         782.0       22.3        7.0         0
+     A005      51.0         711.0       20.8        2.0         0
+     A006      59.0         622.0       30.3        3.0         0
+==============================================================================
+Train = 60 applicants, Test = 20 applicants (features min-max scaled for k-NN, k = 5)
+
+Distance-based classifier (k-NN, Euclidean distance)
+  Confusion matrix: TP=9 TN=5 FP=4 FN=2
+  Accuracy = 70.00% | Precision = 69.23% | Recall = 81.82% | F1-score = 75.00%
+
+Rule-based classifier (IF credit>=650 AND income>=40k AND loan<=30L AND job>=1yr THEN approve)
+  Confusion matrix: TP=5 TN=7 FP=2 FN=6
+  Accuracy = 60.00% | Precision = 71.43% | Recall = 45.45% | F1-score = 55.56%
+==============================================================================
+Decisions for new applicants (k-NN with the training data):
+  income 90k, credit 760, loan 10L, job 8y -> k-NN: APPROVE | rule: APPROVE
+  income 30k, credit 580, loan 25L, job 1y -> k-NN: REJECT | rule: REJECT
+  income 55k, credit 690, loan 20L, job 3y -> k-NN: REJECT | rule: APPROVE
+  income 120k, credit 620, loan 40L, job 10y -> k-NN: REJECT | rule: REJECT
+Saved: exp30_loan_data.csv, exp30_test_predictions.csv

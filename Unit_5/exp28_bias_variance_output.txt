@@ -1,0 +1,27 @@
+BIAS-VARIANCE TRADEOFF with k-NN (complexity is controlled by k)
+Training set: 150 points | Test set: 600 points | classes overlap (noisy problem)
+Small k = flexible model (low bias, high variance); large k = rigid model (high bias, low variance).
+========================================================================
+    k   Train error %    Test error %    Gap (test-train)   Regime
+    1            0.00           20.00               20.00   overfitting (high variance)
+    3            8.00           18.17               10.17   
+    5           13.33           17.67                4.33   
+    7           12.67           17.17                4.50   
+    9           13.33           17.33                4.00   
+   15           16.00           17.17                1.17   
+   25           16.00           18.00                2.00   
+   41           14.67           17.00                2.33   
+   61           14.00           16.67                2.67   <-- best balance
+   91           14.00           17.17                3.17   
+  121           12.67           17.67                5.00   
+  149           16.67           20.17                3.50   
+========================================================================
+Best k on the test set: 61 (test error 16.67%)
+Observation: with k = 1 the training error is 0% but the test error is much higher (memorising noise). With very large k the model predicts almost the majority class everywhere, so both errors are high.
+
+Variance demonstration: 30 different training sets, one fixed separate test set
+    k   mean test err %   std of test err %
+    1             19.49                2.36
+   15             13.18                0.83
+   91             12.69                0.50
+Saved: exp28_bias_variance.png

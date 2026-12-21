@@ -1,0 +1,42 @@
+LEGAL ELIGIBILITY CHECKER (rule-based)
+Rules (educational, simplified):
+  IF age >= 18 AND is an Indian citizen AND is registered in the electoral roll THEN eligible for: Voting
+  IF age >= 18 AND has passed the driving test AND is medically fit to drive THEN eligible for: Driving a car (4-wheeler licence)
+  IF age >= 16 AND has passed the driving test AND is medically fit to drive THEN eligible for: Driving a gearless scooter up to 50cc
+  IF age >= 18 AND has valid ID proof (Aadhaar/PAN) AND has completed at least 10th standard THEN eligible for: Full-time employment
+====================================================================================
+Aarav (age 25)
+  Voting                                    : ELIGIBLE     (all conditions satisfied)
+  Driving a car (4-wheeler licence)         : ELIGIBLE     (all conditions satisfied)
+  Driving a gearless scooter up to 50cc     : ELIGIBLE     (all conditions satisfied)
+  Full-time employment                      : ELIGIBLE     (all conditions satisfied)
+------------------------------------------------------------------------------------
+Diya (age 17)
+  Voting                                    : NOT ELIGIBLE (fails: age >= 18; is registered in the electoral roll)
+  Driving a car (4-wheeler licence)         : NOT ELIGIBLE (fails: age >= 18)
+  Driving a gearless scooter up to 50cc     : ELIGIBLE     (all conditions satisfied)
+  Full-time employment                      : NOT ELIGIBLE (fails: age >= 18)
+------------------------------------------------------------------------------------
+Rohan (age 19)
+  Voting                                    : NOT ELIGIBLE (fails: is registered in the electoral roll)
+  Driving a car (4-wheeler licence)         : NOT ELIGIBLE (fails: has passed the driving test)
+  Driving a gearless scooter up to 50cc     : NOT ELIGIBLE (fails: has passed the driving test)
+  Full-time employment                      : ELIGIBLE     (all conditions satisfied)
+------------------------------------------------------------------------------------
+Sneha (age 34)
+  Voting                                    : NOT ELIGIBLE (fails: is an Indian citizen; is registered in the electoral roll)
+  Driving a car (4-wheeler licence)         : NOT ELIGIBLE (fails: is medically fit to drive)
+  Driving a gearless scooter up to 50cc     : NOT ELIGIBLE (fails: is medically fit to drive)
+  Full-time employment                      : NOT ELIGIBLE (fails: has completed at least 10th standard)
+------------------------------------------------------------------------------------
+Karan (age 16)
+  Voting                                    : NOT ELIGIBLE (fails: age >= 18; is registered in the electoral roll)
+  Driving a car (4-wheeler licence)         : NOT ELIGIBLE (fails: age >= 18)
+  Driving a gearless scooter up to 50cc     : ELIGIBLE     (all conditions satisfied)
+  Full-time employment                      : NOT ELIGIBLE (fails: age >= 18; has valid ID proof (Aadhaar/PAN); has completed at least 10th standard)
+------------------------------------------------------------------------------------
+Summary of eligible people:
+  Voting                                    : 1 of 5
+  Driving a car (4-wheeler licence)         : 1 of 5
+  Driving a gearless scooter up to 50cc     : 3 of 5
+  Full-time employment                      : 2 of 5

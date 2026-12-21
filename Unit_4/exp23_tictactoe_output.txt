@@ -1,0 +1,47 @@
+TIC-TAC-TOE WITH MIN-MAX (squares numbered 1-9, row by row)
+============================================================
+Position analysis, X to move:
+ X | O | X
+---+---+---
+   | O |  
+---+---+---
+   |   |  
+  square 4: minimax value -1
+  square 6: minimax value -1
+  square 7: minimax value -1
+  square 8: minimax value +0
+  square 9: minimax value -1
+Best move for X: square 8 (value +0, 205 nodes searched)
+============================================================
+Game 1: Min-Max (X) vs Min-Max (O)  -> perfect play
+X plays square 1 (minimax score +0, 549945 nodes searched)
+O plays square 5 (minimax score +0, 59704 nodes searched)
+X plays square 2 (minimax score +0, 7331 nodes searched)
+O plays square 3 (minimax score +0, 934 nodes searched)
+X plays square 7 (minimax score +0, 197 nodes searched)
+O plays square 4 (minimax score +0, 46 nodes searched)
+X plays square 6 (minimax score +0, 13 nodes searched)
+O plays square 8 (minimax score +0, 4 nodes searched)
+X plays square 9 (minimax score +0, 1 nodes searched)
+ X | X | O
+---+---+---
+ O | O | X
+---+---+---
+ X | O | X
+RESULT: Draw   | total nodes searched by minimax: 618175
+============================================================
+Game 2: Min-Max (X) vs naive player (O)
+X plays square 1 (minimax score +0, 549945 nodes searched)
+O plays square 2 (naive: first free square)
+X plays square 4 (minimax score +1, 8231 nodes searched)
+O plays square 3 (naive: first free square)
+X plays square 5 (minimax score +1, 145 nodes searched)
+O plays square 6 (naive: first free square)
+X plays square 7 (minimax score +1, 6 nodes searched)
+ X | O | O
+---+---+---
+ X | X | O
+---+---+---
+ X |   |  
+RESULT: X wins   | total nodes searched by minimax: 558327
+============================================================

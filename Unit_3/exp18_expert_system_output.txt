@@ -1,0 +1,53 @@
+RULE-BASED EXPERT SYSTEM: CAR FAULT DIAGNOSIS
+Knowledge base (IF-THEN production rules):
+  R1  IF engine_wont_crank AND lights_dim THEN weak_battery
+  R2  IF engine_cranks_slowly THEN weak_battery
+  R3  IF engine_cranks_normally AND engine_wont_start THEN fuel_or_spark_problem
+  R4  IF fuel_gauge_empty AND fuel_or_spark_problem THEN DIAGNOSIS: out_of_fuel
+  R5  IF fuel_gauge_ok AND fuel_or_spark_problem AND rough_idle THEN DIAGNOSIS: worn_spark_plugs
+  R6  IF fuel_gauge_ok AND fuel_or_spark_problem AND no_fuel_pump_hum THEN DIAGNOSIS: fuel_pump_failure
+  R7  IF battery_over_4_years AND weak_battery THEN DIAGNOSIS: battery_needs_replacement
+  R8  IF alternator_warning_light AND weak_battery THEN DIAGNOSIS: alternator_fault
+  R9  IF battery_new AND corroded_terminals AND weak_battery THEN DIAGNOSIS: clean_or_tighten_terminals
+  R10 IF coolant_low AND engine_overheating THEN DIAGNOSIS: coolant_leak
+  R11 IF coolant_ok AND engine_overheating THEN DIAGNOSIS: thermostat_or_radiator_fan_fault
+  R12 IF squealing_when_braking THEN DIAGNOSIS: worn_brake_pads
+  R13 IF steering_pulls_to_one_side THEN DIAGNOSIS: wheel_alignment_or_tyre_pressure
+==========================================================================================
+Case 1: car will not start, lights are dim, old battery
+  Observed symptoms: battery_over_4_years, engine_wont_crank, lights_dim
+  fired R1  -> weak_battery
+  fired R7  -> DIAGNOSIS: battery_needs_replacement
+  DIAGNOSIS: battery needs replacement  |  Advice: Replace the battery.
+------------------------------------------------------------------------------------------
+Case 2: engine cranks normally but will not start, fuel gauge shows empty
+  Observed symptoms: engine_cranks_normally, engine_wont_start, fuel_gauge_empty
+  fired R3  -> fuel_or_spark_problem
+  fired R4  -> DIAGNOSIS: out_of_fuel
+  DIAGNOSIS: out of fuel  |  Advice: Refuel the car.
+------------------------------------------------------------------------------------------
+Case 3: engine cranks normally but will not start, no fuel pump sound
+  Observed symptoms: engine_cranks_normally, engine_wont_start, fuel_gauge_ok, no_fuel_pump_hum
+  fired R3  -> fuel_or_spark_problem
+  fired R6  -> DIAGNOSIS: fuel_pump_failure
+  DIAGNOSIS: fuel pump failure  |  Advice: Have the fuel pump checked and replaced.
+------------------------------------------------------------------------------------------
+Case 4: cranks slowly, new battery, alternator warning light on, corroded terminals
+  Observed symptoms: alternator_warning_light, battery_new, corroded_terminals, engine_cranks_slowly
+  fired R2  -> weak_battery
+  fired R8  -> DIAGNOSIS: alternator_fault
+  fired R9  -> DIAGNOSIS: clean_or_tighten_terminals
+  DIAGNOSIS: alternator fault  |  Advice: Get the alternator tested; the battery is not being charged.
+  DIAGNOSIS: clean or tighten terminals  |  Advice: Clean and tighten the battery terminals.
+------------------------------------------------------------------------------------------
+Case 5: overheating with sufficient coolant, squealing when braking
+  Observed symptoms: coolant_ok, engine_overheating, squealing_when_braking
+  fired R11 -> DIAGNOSIS: thermostat_or_radiator_fan_fault
+  fired R12 -> DIAGNOSIS: worn_brake_pads
+  DIAGNOSIS: thermostat or radiator fan fault  |  Advice: Inspect the thermostat and radiator fan.
+  DIAGNOSIS: worn brake pads  |  Advice: Replace the brake pads soon.
+------------------------------------------------------------------------------------------
+Case 6: radio is not working (no matching rule)
+  Observed symptoms: radio_not_working
+  No diagnosis could be made. Please consult a mechanic.
+------------------------------------------------------------------------------------------

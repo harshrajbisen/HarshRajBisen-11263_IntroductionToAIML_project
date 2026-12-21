@@ -1,0 +1,39 @@
+ACCURACY FROM A CONFUSION MATRIX
+======================================================================
+Case 1: given counts TP = 80, TN = 50, FP = 10, FN = 10
+                    Predicted +   Predicted -
+  Actual +  (P)     TP = 80        FN = 10     
+  Actual -  (N)     FP = 10        TN = 50     
+  Accuracy    = (TP + TN) / (TP + TN + FP + FN) = (80 + 50) / 150 = 0.8667 = 86.67%
+  Precision   = TP / (TP + FP) = 88.89%
+  Recall      = TP / (TP + FN) = 88.89%
+  Specificity = TN / (TN + FP) = 83.33%
+  F1-score    = 88.89%
+  Error rate  = 13.33%
+
+Case 2: counts obtained from actual vs predicted label lists -> TP, TN, FP, FN = (80, 50, 10, 10)
+        (should match Case 1)
+                    Predicted +   Predicted -
+  Actual +  (P)     TP = 80        FN = 10     
+  Actual -  (N)     FP = 10        TN = 50     
+  Accuracy    = (TP + TN) / (TP + TN + FP + FN) = (80 + 50) / 150 = 0.8667 = 86.67%
+  Precision   = TP / (TP + FP) = 88.89%
+  Recall      = TP / (TP + FN) = 88.89%
+  Specificity = TN / (TN + FP) = 83.33%
+  F1-score    = 88.89%
+  Error rate  = 13.33%
+
+Case 3: an imbalanced / poor classifier (TP=40, TN=5, FP=3, FN=52)
+                    Predicted +   Predicted -
+  Actual +  (P)     TP = 40        FN = 52     
+  Actual -  (N)     FP = 3         TN = 5      
+  Accuracy    = (TP + TN) / (TP + TN + FP + FN) = (40 + 5) / 100 = 0.4500 = 45.00%
+  Precision   = TP / (TP + FP) = 93.02%
+  Recall      = TP / (TP + FN) = 43.48%
+  Specificity = TN / (TN + FP) = 62.50%
+  F1-score    = 59.26%
+  Error rate  = 55.00%
+  Note: accuracy alone can hide weak recall, so precision / recall / F1 are also reported.
+
+Final answer for Case 1: accuracy = 86.67%
+Saved: exp29_confusion_matrix.png

@@ -1,0 +1,63 @@
+PART 1: UNIFICATION
+==========================================================================================
+unify(Knows(John, ?x), Knows(John, Jane)) = {?x -> Jane}
+unify(Knows(John, ?x), Knows(?y, ?z)) = {?x -> ?z, ?y -> John}
+unify(Knows(John, ?x), Knows(?y, Mother(?y))) = {?x -> Mother(John), ?y -> John}
+unify(Knows(?x, ?x), Knows(John, Jane)) = FAIL
+unify(P(?x, f(?x)), P(?y, ?y)) = FAIL
+unify(Loves(?x, ?y), Hates(?x, ?y)) = FAIL
+
+PART 2: RESOLUTION REFUTATION
+==========================================================================================
+THEOREM: All humans are mortal; Socrates is human  |=  Mortal(Socrates)
+Knowledge base (clausal form):
+  Mortal(?x) | ~Human(?x)
+  Human(Socrates)
+Negated goal added : ~Mortal(Socrates)
+Proof trace:
+  Human(Socrates)                                  <- given
+  Mortal(?1) | ~Human(?1)                          <- given
+  Mortal(Socrates)                                 <- resolve [Human(Socrates)] with [Mortal(?1) | ~Human(?1)] using {?1_r -> Socrates}
+  ~Mortal(Socrates)                                <- given
+  [] (empty clause)                                <- resolve [Mortal(Socrates)] with [~Mortal(Socrates)] using {}
+RESULT: empty clause derived -> the theorem is PROVED.
+------------------------------------------------------------------------------------------
+THEOREM: Parents of parents are grandparents  |=  Grandparent(Tom, Ann)
+Knowledge base (clausal form):
+  Grandparent(?x, ?z) | ~Parent(?x, ?y) | ~Parent(?y, ?z)
+  Parent(Tom, Bob)
+  Parent(Bob, Ann)
+Negated goal added : ~Grandparent(Tom, Ann)
+Proof trace:
+  Parent(Tom, Bob)                                 <- given
+  Grandparent(?1, ?2) | ~Parent(?1, ?3) | ~Parent(?3, ?2) <- given
+  Grandparent(Tom, ?1) | ~Parent(Bob, ?1)          <- resolve [Parent(Tom, Bob)] with [Grandparent(?1, ?2) | ~Parent(?1, ?3) | ~Parent(?3, ?2)] using {?1_r -> Tom, ?3_r -> Bob}
+  Parent(Bob, Ann)                                 <- given
+  Grandparent(Tom, Ann)                            <- resolve [Grandparent(Tom, ?1) | ~Parent(Bob, ?1)] with [Parent(Bob, Ann)] using {?1 -> Ann}
+  ~Grandparent(Tom, Ann)                           <- given
+  [] (empty clause)                                <- resolve [Grandparent(Tom, Ann)] with [~Grandparent(Tom, Ann)] using {}
+RESULT: empty clause derived -> the theorem is PROVED.
+------------------------------------------------------------------------------------------
+THEOREM: Greeks are human, humans are mortal, Zeus is Greek  |=  Mortal(Zeus)
+Knowledge base (clausal form):
+  Human(?x) | ~Greek(?x)
+  Mortal(?x) | ~Human(?x)
+  Greek(Zeus)
+Negated goal added : ~Mortal(Zeus)
+Proof trace:
+  ~Mortal(Zeus)                                    <- given
+  Mortal(?1) | ~Human(?1)                          <- given
+  ~Human(Zeus)                                     <- resolve [~Mortal(Zeus)] with [Mortal(?1) | ~Human(?1)] using {?1_r -> Zeus}
+  Greek(Zeus)                                      <- given
+  Human(?1) | ~Greek(?1)                           <- given
+  Human(Zeus)                                      <- resolve [Greek(Zeus)] with [Human(?1) | ~Greek(?1)] using {?1_r -> Zeus}
+  [] (empty clause)                                <- resolve [~Human(Zeus)] with [Human(Zeus)] using {}
+RESULT: empty clause derived -> the theorem is PROVED.
+------------------------------------------------------------------------------------------
+THEOREM: Same knowledge base, but goal Mortal(Plato) (nothing is known about Plato)
+Knowledge base (clausal form):
+  Mortal(?x) | ~Human(?x)
+  Human(Socrates)
+Negated goal added : ~Mortal(Plato)
+No empty clause after generating 5 clauses -> the theorem CANNOT be proved from this knowledge base.
+------------------------------------------------------------------------------------------

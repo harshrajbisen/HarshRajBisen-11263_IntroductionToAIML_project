@@ -1,0 +1,6 @@
+Attendance,Internal_Marks,Pass_Probability,Prediction
+88,72,0.9986,PASS
+80,35,0.5966,PASS
+55,80,0.8791,PASS
+45,30,0.002,FAIL
+70,50,0.6543,PASS

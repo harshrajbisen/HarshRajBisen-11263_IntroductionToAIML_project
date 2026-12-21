@@ -1,0 +1,14 @@
+Graph (adjacency list):
+  delhi    -> ['agra', 'jaipur']
+  agra     -> ['delhi', 'gwalior']
+  gwalior  -> ['agra', 'bhopal']
+  bhopal   -> ['gwalior', 'jaipur', 'indore']
+  jaipur   -> ['bhopal', 'ajmer', 'delhi']
+  ajmer    -> ['jaipur', 'udaipur']
+  indore   -> ['bhopal']
+  udaipur  -> ['ajmer']
+
+delhi -> ajmer: delhi -> jaipur -> ajmer  (hops = 2, nodes expanded = 6)
+agra -> udaipur: agra -> delhi -> jaipur -> ajmer -> udaipur  (hops = 4, nodes expanded = 8)
+indore -> delhi: indore -> bhopal -> jaipur -> delhi  (hops = 3, nodes expanded = 7)
+delhi -> mumbai: no path exists (nodes expanded = 8)

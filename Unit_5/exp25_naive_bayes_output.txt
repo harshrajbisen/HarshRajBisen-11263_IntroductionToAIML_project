@@ -1,0 +1,30 @@
+NAIVE BAYES CLASSIFIER - Play Tennis dataset (14 examples)
+======================================================================
+Class priors:
+  P(No) = 5/14 = 0.3571
+  P(Yes) = 9/14 = 0.6429
+
+Conditional probabilities P(feature value | class):
+  P(Outlook=Overcast| Yes) = 0.4444    P(Outlook=Overcast| No) = 0.0000
+  P(Outlook=Rain    | Yes) = 0.3333    P(Outlook=Rain    | No) = 0.4000
+  P(Outlook=Sunny   | Yes) = 0.2222    P(Outlook=Sunny   | No) = 0.6000
+  P(Temperature=Cool    | Yes) = 0.3333    P(Temperature=Cool    | No) = 0.2000
+  P(Temperature=Hot     | Yes) = 0.2222    P(Temperature=Hot     | No) = 0.4000
+  P(Temperature=Mild    | Yes) = 0.4444    P(Temperature=Mild    | No) = 0.4000
+  P(Humidity=High    | Yes) = 0.3333    P(Humidity=High    | No) = 0.8000
+  P(Humidity=Normal  | Yes) = 0.6667    P(Humidity=Normal  | No) = 0.2000
+  P(Wind=Strong  | Yes) = 0.3333    P(Wind=Strong  | No) = 0.6000
+  P(Wind=Weak    | Yes) = 0.6667    P(Wind=Weak    | No) = 0.4000
+
+Query: {'Outlook': 'Sunny', 'Temperature': 'Cool', 'Humidity': 'High', 'Wind': 'Strong'}
+  P(No) x 0.6000 x 0.2000 x 0.8000 x 0.6000 = 0.020571
+  P(Yes) x 0.2222 x 0.3333 x 0.3333 x 0.3333 = 0.005291
+  Normalised: P(No|x) = 0.7954, P(Yes|x) = 0.2046
+  Prediction: PlayTennis = No
+
+More predictions (Laplace smoothing alpha = 1, avoids zero probabilities):
+  ('Overcast', 'Cool', 'Normal', 'Weak') -> Yes  (Yes: 0.964, No: 0.036)
+  ('Rain', 'Hot', 'High', 'Strong') -> No  (Yes: 0.257, No: 0.743)
+  ('Sunny', 'Hot', 'Normal', 'Weak') -> Yes  (Yes: 0.665, No: 0.335)
+
+Training accuracy (alpha = 1): 13/14 = 92.86%

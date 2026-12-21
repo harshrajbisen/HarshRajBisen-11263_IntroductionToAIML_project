@@ -1,0 +1,34 @@
+UNIVERSITY COURSE ADVISORY SYSTEM
+Score = 3 x (matching interests) + 1 x (relevant skills); a course is recommended only if all prerequisite skills are present.
+==============================================================================
+Student  : Ankush
+Interests: ai, data, web
+Skills   : maths, ml-basics, programming, python
+Recommended electives:
+  1. CS402 Deep Learning                score=9   because of interest in: ai, data
+  2. CS401 Machine Learning             score=8   because of interest in: ai, data
+  3. CS408 Natural Language Processing  score=8   because of interest in: ai, data
+------------------------------------------------------------------------------
+Student  : Riya
+Interests: design, mobile, web
+Skills   : programming
+Recommended electives:
+  1. CS403 Web Development              score=7   because of interest in: design, web
+  2. CS407 Mobile App Development       score=7   because of interest in: design, mobile
+  (not yet eligible) CS405 Data Visualization: needs python
+------------------------------------------------------------------------------
+Student  : Karan
+Interests: cloud, networks, security
+Skills   : networks, programming
+Recommended electives:
+  1. CS404 Cyber Security               score=8   because of interest in: networks, security
+  2. CS406 Cloud Computing              score=8   because of interest in: cloud, networks
+------------------------------------------------------------------------------
+Student  : Meera
+Interests: ai, language
+Skills   : python
+Recommended electives: none - build more foundation skills first.
+  (not yet eligible) CS408 Natural Language Processing: needs ml-basics
+  (not yet eligible) CS401 Machine Learning: needs maths
+  (not yet eligible) CS402 Deep Learning: needs maths, ml-basics
+------------------------------------------------------------------------------

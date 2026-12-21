@@ -1,0 +1,25 @@
+STUDENT EXAM PERFORMANCE PREDICTION
+Dataset: 60 students | pass = 34, fail = 26
+Student_ID  Attendance  Internal_Marks  Result
+       S01        61.2            66.4       1
+       S02        52.8            66.3       0
+       S03        70.0            41.7       1
+       S04        80.7            50.8       1
+       S05        92.2            75.0       1
+       S06        75.8            45.3       0
+       S07        65.2            55.2       1
+       S08        61.4            51.6       1
+
+Split: 45 training students, 15 test students
+  Rule-based classifier                TP=7 TN=4 FP=0 FN=4  accuracy = 73.33%
+  Logistic regression (from scratch)   TP=10 TN=3 FP=1 FN=1  accuracy = 86.67%
+
+Learned model (on standardized inputs): weight(attendance) = 2.379, weight(internal) = 1.653, bias = 0.208
+
+Predictions for new students:
+  attendance  88%, internal  72 -> PASS (probability of passing  99.9%) | rule says PASS
+  attendance  80%, internal  35 -> PASS (probability of passing  59.7%) | rule says FAIL
+  attendance  55%, internal  80 -> PASS (probability of passing  87.9%) | rule says FAIL
+  attendance  45%, internal  30 -> FAIL (probability of passing   0.2%) | rule says FAIL
+  attendance  70%, internal  50 -> PASS (probability of passing  65.4%) | rule says FAIL
+Saved: exp27_student_data.csv, exp27_predictions.csv
